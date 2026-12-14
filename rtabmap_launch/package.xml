@@ -29,6 +29,7 @@
   <exec_depend>aeirobot_orbbec_camera</exec_depend>
   <!-- M2 외부 odom: 라이다 합치기 노드 m2_scan_cloud.launch.py (m2_config.scan_merge_launch) -->
   <exec_depend>aeirobot_slam_manager</exec_depend>
+  <exec_depend>aeirobot_toolbox</exec_depend>   <!-- 세대 표(M2 계열 판정·설정 세대 폴더) — 런치 -->
   
   <export>
     <build_type>ament_cmake</build_type>

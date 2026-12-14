@@ -30,6 +30,25 @@ import importlib.util
 import os
 import re
 import sqlite3
+from aeirobot_toolbox.generation import lookup_generation
+
+
+# ── 세대 판정 (세대 표 alice_parameters generations.yaml) ──
+# 허리와 무관한 M2 판정은 family(alice_m2·alice_m2.1 같다). 설정 폴더는 세대 → family 덮어쓰기:
+# <config>/<세대> 가 있으면 세대 폴더, 없으면 M2 계열은 alice_m2, 그 밖(빈 세대 포함)은 alice_m1(종전 규칙).
+# 예전 `== 'alice_m2'` 비교는 alice_m2.1 을 M1 설정으로 조용히 돌렸다. 표에 없는 세대는 GenerationError 로 멈춘다.
+def _family():
+    gen = os.environ.get('ALICE_GENERATION', '').strip()
+    return lookup_generation(gen)['family'] if gen else ''
+
+
+def _config_generation(config_dir):
+    gen = os.environ.get('ALICE_GENERATION', '').strip()
+    m2 = _family() == 'alice_m2'   # 표에 없는 이름은 여기서 GenerationError — 폴더를 보기 전에 이름부터 확인한다
+    if gen and os.path.isdir(os.path.join(config_dir, gen)):
+        return gen
+    return 'alice_m2' if m2 else 'alice_m1'
+
 
 # 특징 추출기(SuperPoint 가중치 · SuperGlue 파이썬, ALIKED · LightGlue 파이썬) 위치 — 소스 트리
 # `alice_navigation/localization/feature_extractors`. 어느 묶음을 쓸지는 아래 _feature_params 가 정한다.
@@ -506,8 +525,8 @@ def generate_launch_description():
     config_rviz = os.path.join(
         get_package_share_directory('rtabmap_launch'), 'launch', 'config', 'rgbd.rviz'
     )
-    # 튠 yaml 세대 폴더 — ALICE_GENERATION=alice_m2 면 config/alice_m2/, 그 외(빈 값 포함) config/alice_m1/ (파일 이름은 같다)
-    gen = 'alice_m2' if os.environ.get('ALICE_GENERATION', '').strip() == 'alice_m2' else 'alice_m1'
+    # 튠 yaml 세대 폴더 — config/<세대> 가 있으면 그것, 없으면 M2 계열 alice_m2 · 그 외(빈 값 포함) alice_m1 (파일 이름은 같다)
+    gen = _config_generation(os.path.join(get_package_share_directory('rtabmap_launch'), 'config'))
 
     return LaunchDescription([
 
