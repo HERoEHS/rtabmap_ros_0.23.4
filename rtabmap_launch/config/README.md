@@ -75,7 +75,8 @@
 - `Kp/DetectorStrategy` 를 고쳐서 묶음을 바꾸지 않는다. 묶음은 `use` 로 고른다 (스크립트 · 모델 경로가 그 번호에 묶여 있다).
 - `RGBD/OptimizeMaxError: 0` 은 검사를 끈다. 쓰지 않는다.
 - 루프 수락 값을 프로필의 `rtabmap_args` 로 넘기지 않는다. yaml 값을 덮어서 ASH 에서 고쳐도 안 먹는다 (M2 가 전에 그랬다).
-  남은 예외는 M1 시뮬 위치추정 프로필 `lifelong_zed` 하나다 (시뮬만 오차비 1.5, 실물은 3.0). 시작 로그의 「주의」 줄에 나온다.
+  남은 예외는 M1 시뮬 위치추정 프로필 `lifelong_zed` 하나다 (오차비 1.5). 실물 M1 도 위치추정은 `alice_m1/feature_matching.yaml`
+  의 `localization:` 에서 1.5 라 값이 같고, 「주의」 줄은 안 나온다. 매핑은 실물 3.0 이다.
 - ALIKED 추출기의 환경변수(`ALIKED_MAX_KEYPOINTS` · `ALIKED_DETECTION_THRESHOLD`)는 잰 적이 없다. 기본값으로 둔다.
 
 ## 시험하는 법
