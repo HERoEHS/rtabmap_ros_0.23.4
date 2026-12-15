@@ -89,6 +89,12 @@ sets:
     RGBD/OptimizeMaxError: 1.5
     mapping:                       # 맵을 만들 때만 덧씌우는 값 (위치추정에만 쓸 값은 localization: 아래에 같은 모양으로)
       Vis/MinInliers: 50           # 맵에 들어간 틀린 루프는 계속 맵을 끌어당긴다. 그래서 맵을 만들 때는 더 엄격하게
+    localization:                  # 위치추정 때만 덧씌우는 값 — 대덕 M1 실기 값(alice_m1/feature_matching.yaml)을 그대로 가져왔다
+      # M2 실데이터로는 재 보지 않았다. 잰 값 · 올리면 · 내리면은 alice_m1/feature_matching.yaml 의 같은 키 주석에 있다
+      # 인라이어가 영상에 퍼진 정도 (PCA 둘째 고윳값, 0 ~ 0.5). 이보다 작으면 버린다 — 한 면에 몰린 인라이어의 평면 PnP 두 해 거르기 (rtabmap 기본 0 = 끔)
+      Vis/MinInliersDistribution: 0.003
+      # PnP 정합 뒤 3D 대응점 선형 분산이 이보다 크면 버린다 — 느슨한 정합 버리기 (rtabmap 기본 0 = 끔)
+      Vis/PnPMaxVariance: 0.1
 
   # ALIKED + LightGlue — 바꿔 갈 것 (BSD-3 · Apache-2.0). 카메라 2대도 LightGlue 로 매칭한다.
   aliked_lightglue:
