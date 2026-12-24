@@ -30,7 +30,7 @@ import importlib.util
 import os
 import re
 import sqlite3
-from aeirobot_toolbox.generation import lookup_generation
+from aeirobot_toolbox.generation import lookup_generation, map_root
 
 
 # ── 세대 판정 (세대 표 alice_parameters generations.yaml) ──
@@ -73,7 +73,7 @@ ROS_WS = os.environ.get('ROS_WS') or os.path.normpath(os.path.join(FEATURE_EXTRA
 
 # 맵 DB 저장 위치 (slam_manager 워크플로와 동일한 맵 루트 slam/).
 # ~/.ros 를 안 쓰는 이유는 aeirobot_slam_manager/lifelong_maps.py 헤더 주석 참고.
-MAP_ROOT = os.environ.get('AEIROBOT_MAP_ROOT') or os.path.expanduser('~/.aeirobot/maps')
+MAP_ROOT = map_root()
 MAP_DIR = os.path.join(MAP_ROOT, 'slam')
 os.makedirs(MAP_DIR, exist_ok=True)
 
@@ -580,7 +580,7 @@ def generate_launch_description():
         DeclareLaunchArgument('publish_tf_map', default_value='true',              description=''),
         DeclareLaunchArgument('namespace',      default_value='rtabmap',           description=''),
         DeclareLaunchArgument('database_path',  default_value=os.path.join(MAP_DIR, 'orbbec_rtabmap.db'),
-                              description='맵 DB 경로 (매핑 모드는 시작 시 삭제 후 새로 생성, localization 모드는 로드). 예: database_path:=~/.aeirobot/maps/slam/field_x.db'),
+                              description='맵 DB 경로 (매핑 모드는 시작 시 삭제 후 새로 생성, localization 모드는 로드). 예: database_path:=~/.aeirobot/maps/<세대>/slam/field_x.db'),
         DeclareLaunchArgument('qos', default_value='2', description='구독 QoS: 2=BestEffort(라이브 카메라), 1=Reliable(bag 재생 — 드랍 방지)'),
         DeclareLaunchArgument('topic_queue_size', default_value='10',              description=''),
         DeclareLaunchArgument('sync_queue_size',  default_value='10',              description=''),
